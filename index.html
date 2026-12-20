@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahiru · YesMyShiina — Small, thoughtful software</title>
+  <meta name="description" content="Mahiru (YesMyShiina) — a student in Hong Kong building small, thoughtful desktop software for Windows: Hesper Video &amp; Hesper Music in Rust, experiments in Go and Python, and far too many custom themes.">
+  <meta name="author" content="Mahiru">
+  <meta name="theme-color" content="#fbf3e7">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://yesmyshiina.github.io/">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahiru · YesMyShiina">
+  <meta property="og:title" content="Mahiru · YesMyShiina — Small, thoughtful software">
+  <meta property="og:description" content="A student in Hong Kong building small, thoughtful desktop software for Windows — Hesper Video &amp; Music, and far too many custom themes.">
+  <meta property="og:url" content="https://yesmyshiina.github.io/">
+  <meta property="og:image" content="https://yesmyshiina.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahiru · YesMyShiina — small, thoughtful software. A warm cream card with the name Mahiru, a halo and angel wings.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mahiru · YesMyShiina — Small, thoughtful software">
+  <meta name="twitter:description" content="A student in Hong Kong building small, thoughtful desktop software for Windows — Hesper Video &amp; Music, and far too many custom themes.">
+  <meta name="twitter:image" content="https://yesmyshiina.github.io/assets/og.png">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Set language + theme before first paint (no flash) -->
+  <script>
+    (function () {
+      var d = document.documentElement, s = {};
+      try { s = JSON.parse(localStorage.getItem('mahiru-site') || '{}') || {}; } catch (e) {}
+      var q = new URLSearchParams(location.search);
+      var qLang = q.get('lang'), qTheme = q.get('theme');
+      var lang = (qLang === 'zh' || qLang === 'en') ? qLang : (s.lang || ((navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'));
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (qTheme === 'day' || qTheme === 'dusk') ? qTheme : (s.theme || (prefersDark ? 'dusk' : 'day'));
+      d.classList.add('js');
+      d.setAttribute('data-lang', lang);
+      d.setAttribute('data-theme', theme);
+      d.setAttribute('lang', lang === 'zh' ? 'zh-Hant' : 'en');
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mahiru",
+    "alternateName": "YesMyShiina",
+    "url": "https://yesmyshiina.github.io/",
+    "image": "https://yesmyshiina.github.io/assets/avatar.jpg",
+    "jobTitle": "Student & software builder",
+    "address": { "@type": "PostalAddress", "addressLocality": "Hong Kong" },
+    "sameAs": ["https://github.com/YesMyShiina"],
+    "knowsAbout": ["Rust", "Go", "Python", "TypeScript", "Windows desktop development", "Desktop apps", "Theming"]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">
+    <span class="lang-en" lang="en">Skip to content</span><span class="lang-zh" lang="zh-Hant">跳到主要內容</span>
+  </a>
+
+  <div class="backdrop" aria-hidden="true">
+    <span class="backdrop-glow glow-1"></span>
+    <span class="backdrop-glow glow-2"></span>
+    <span class="backdrop-glow glow-3"></span>
+    <span class="backdrop-grain"></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Mahiru — back to top">
+        <span class="brand-seal" aria-hidden="true">真晝</span>
+        <span class="brand-text">
+          <span class="brand-name">Mahiru</span>
+          <span class="brand-handle">@YesMyShiina</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#about"><span class="lang-en" lang="en">About</span><span class="lang-zh" lang="zh-Hant">關於</span></a>
+        <a href="#work"><span class="lang-en" lang="en">Work</span><span class="lang-zh" lang="zh-Hant">作品</span></a>
+        <a href="#now"><span class="lang-en" lang="en">Now</span><span class="lang-zh" lang="zh-Hant">近況</span></a>
+        <a href="#beyond"><span class="lang-en" lang="en">Beyond code</span><span class="lang-zh" lang="zh-Hant">程式以外</span></a>
+        <a href="#contact"><span class="lang-en" lang="en">Contact</span><span class="lang-zh" lang="zh-Hant">聯絡</span></a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language / 語言">
+          <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-Hant">繁中</button>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to night theme" data-aria-en="Switch to night theme" data-aria-zh="切換到夜間模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.3A8.4 8.4 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-star" aria-hidden="true">✦</span>
+            <span class="lang-en" lang="en">Hello, I'm</span><span class="lang-zh" lang="zh-Hant">哈囉，我是</span>
+          </p>
+          <h1 class="hero-name" id="hero-title">
+            <span class="hero-name-main">Mahiru</span>
+            <span class="hero-name-zh" lang="zh-Hant" aria-hidden="true">真晝</span>
+          </h1>
+          <p class="hero-tagline">
+            <span class="lang-en" lang="en">I build small, thoughtful software for Windows — and I can't leave anything un-themed.</span>
+            <span class="lang-zh" lang="zh-Hant">我造一些安靜、好用的小軟體，大多是 Windows 桌面工具——還有，看到什麼都想換成自己喜歡的主題。</span>
+          </p>
+          <p class="hero-intro">
+            <span class="lang-en" lang="en">A student in Hong Kong who likes making everyday tools feel a little calmer and more considered — from a pair of Rust desktop clients for video and music to small experiments in Go, Python and TypeScript.</span>
+            <span class="lang-zh" lang="zh-Hant">一個住在香港的學生，喜歡把日常用到的工具做得更順手、更好看一點：從一對用 Rust 寫的影片與音樂桌面客戶端，到用 Go、Python 與 TypeScript 做的小實驗。</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">
+              <span class="lang-en" lang="en">See my work</span><span class="lang-zh" lang="zh-Hant">看看作品</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/YesMyShiina" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.3-4.5-2.3-6.3-2.8M15 21v-3.4c0-1 .1-1.4-.5-2 2.6-.3 5.4-1.3 5.4-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C7.4 3.3 6.4 3.6 6.4 3.6a4.2 4.2 0 0 0-.1 3.1A4.5 4.5 0 0 0 5.1 9.8c0 4.5 2.8 5.5 5.4 5.8-.6.6-.6 1.1-.5 2V21"/></svg>
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <ul class="hero-facts">
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              <span class="lang-en" lang="en">Hong Kong</span><span class="lang-zh" lang="zh-Hant">香港</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5Z"/><path d="M8 9.5h8M8 13h5"/></svg>
+              <span class="lang-en" lang="en">Student &amp; builder</span><span class="lang-zh" lang="zh-Hant">學生・開發者</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg>
+              <span>Rust · Go · Python · TS</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-stage">
+            <span class="art-glow" aria-hidden="true"></span>
+                    <svg class="art-wings" viewBox="0 0 620 560" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <g id="feather">
+              <path d="M0 8 C -19 -26 -15 -86 0 -138 C 15 -86 19 -26 0 8 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M0 2 L0 -122 M0 -16 L-11 -36 M0 -38 L12 -60 M0 -60 L-10 -80 M0 -82 L9 -100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+            </g>
+          </defs>
+          <g transform="translate(310 352) scale(1.42)">
+            <g class="wing">
+          <use href="#feather" class="f-a" transform="translate(39.0 -24.4) rotate(82) scale(1.087)"/>
+          <use href="#feather" class="f-a" transform="translate(33.9 -21.2) rotate(74) scale(1.275)"/>
+          <use href="#feather" class="f-a" transform="translate(28.0 -17.5) rotate(67) scale(1.391)"/>
+          <use href="#feather" class="f-a" transform="translate(22.0 -13.8) rotate(60) scale(1.449)"/>
+          <use href="#feather" class="f-a" transform="translate(16.1 -10.1) rotate(53) scale(1.406)"/>
+          <use href="#feather" class="f-a" transform="translate(11.0 -6.9) rotate(46) scale(1.304)"/>
+          <use href="#feather" class="f-a" transform="translate(6.8 -4.2) rotate(39) scale(1.159)"/>
+          <use href="#feather" class="f-a" transform="translate(3.4 -2.1) rotate(32) scale(0.957)"/>
+          <use href="#feather" class="f-a" transform="translate(0.8 -0.5) rotate(25) scale(0.783)"/>
+          <use href="#feather" class="f-a" transform="translate(0.0 0.0) rotate(18) scale(0.623)"/>
+          <use href="#feather" class="f-b" transform="translate(42.4 -26.5) rotate(86) scale(0.667)"/>
+          <use href="#feather" class="f-b" transform="translate(37.3 -23.3) rotate(77) scale(0.841)"/>
+          <use href="#feather" class="f-b" transform="translate(31.4 -19.6) rotate(69) scale(0.928)"/>
+          <use href="#feather" class="f-b" transform="translate(25.4 -15.9) rotate(61) scale(0.957)"/>
+          <use href="#feather" class="f-b" transform="translate(19.5 -12.2) rotate(53) scale(0.928)"/>
+          <use href="#feather" class="f-b" transform="translate(13.6 -8.5) rotate(45) scale(0.855)"/>
+          <use href="#feather" class="f-b" transform="translate(8.5 -5.3) rotate(37) scale(0.754)"/>
+          <use href="#feather" class="f-b" transform="translate(4.2 -2.6) rotate(29) scale(0.623)"/>
+          <use href="#feather" class="f-b" transform="translate(1.7 -1.1) rotate(21) scale(0.507)"/>
+          <use href="#feather" class="f-c" transform="translate(28.8 -18.0) rotate(72) scale(0.565)"/>
+          <use href="#feather" class="f-c" transform="translate(22.9 -14.3) rotate(63) scale(0.623)"/>
+          <use href="#feather" class="f-c" transform="translate(17.0 -10.6) rotate(54) scale(0.623)"/>
+          <use href="#feather" class="f-c" transform="translate(11.9 -7.4) rotate(45) scale(0.580)"/>
+          <use href="#feather" class="f-c" transform="translate(6.8 -4.2) rotate(36) scale(0.507)"/>
+            </g>
+            <g class="wing wing--left" transform="scale(-1 1)">
+          <use href="#feather" class="f-a" transform="translate(39.0 -24.4) rotate(82) scale(1.087)"/>
+          <use href="#feather" class="f-a" transform="translate(33.9 -21.2) rotate(74) scale(1.275)"/>
+          <use href="#feather" class="f-a" transform="translate(28.0 -17.5) rotate(67) scale(1.391)"/>
+          <use href="#feather" class="f-a" transform="translate(22.0 -13.8) rotate(60) scale(1.449)"/>
+          <use href="#feather" class="f-a" transform="translate(16.1 -10.1) rotate(53) scale(1.406)"/>
+          <use href="#feather" class="f-a" transform="translate(11.0 -6.9) rotate(46) scale(1.304)"/>
+          <use href="#feather" class="f-a" transform="translate(6.8 -4.2) rotate(39) scale(1.159)"/>
+          <use href="#feather" class="f-a" transform="translate(3.4 -2.1) rotate(32) scale(0.957)"/>
+          <use href="#feather" class="f-a" transform="translate(0.8 -0.5) rotate(25) scale(0.783)"/>
+          <use href="#feather" class="f-a" transform="translate(0.0 0.0) rotate(18) scale(0.623)"/>
+          <use href="#feather" class="f-b" transform="translate(42.4 -26.5) rotate(86) scale(0.667)"/>
+          <use href="#feather" class="f-b" transform="translate(37.3 -23.3) rotate(77) scale(0.841)"/>
+          <use href="#feather" class="f-b" transform="translate(31.4 -19.6) rotate(69) scale(0.928)"/>
+          <use href="#feather" class="f-b" transform="translate(25.4 -15.9) rotate(61) scale(0.957)"/>
+          <use href="#feather" class="f-b" transform="translate(19.5 -12.2) rotate(53) scale(0.928)"/>
+          <use href="#feather" class="f-b" transform="translate(13.6 -8.5) rotate(45) scale(0.855)"/>
+          <use href="#feather" class="f-b" transform="translate(8.5 -5.3) rotate(37) scale(0.754)"/>
+          <use href="#feather" class="f-b" transform="translate(4.2 -2.6) rotate(29) scale(0.623)"/>
+          <use href="#feather" class="f-b" transform="translate(1.7 -1.1) rotate(21) scale(0.507)"/>
+          <use href="#feather" class="f-c" transform="translate(28.8 -18.0) rotate(72) scale(0.565)"/>
+          <use href="#feather" class="f-c" transform="translate(22.9 -14.3) rotate(63) scale(0.623)"/>
+          <use href="#feather" class="f-c" transform="translate(17.0 -10.6) rotate(54) scale(0.623)"/>
+          <use href="#feather" class="f-c" transform="translate(11.9 -7.4) rotate(45) scale(0.580)"/>
+          <use href="#feather" class="f-c" transform="translate(6.8 -4.2) rotate(36) scale(0.507)"/>
+            </g>
+          </g>
+        </svg>
+            <figure class="portrait">
+              <span class="halo" aria-hidden="true"></span>
+              <div class="portrait-arch">
+                <img class="portrait-img" src="assets/avatar.jpg" width="206" height="206" alt="Illustration of Shiina Mahiru, used as Mahiru's avatar">
+              </div>
+              <figcaption class="seal" aria-hidden="true"><span lang="zh-Hant">真晝</span></figcaption>
+            </figure>
+            <svg class="feather feather-1" viewBox="0 0 40 90" aria-hidden="true"><path d="M20 88 C 6 62 4 28 20 2 C 36 28 34 62 20 88 Z" fill="currentColor" opacity=".16"/><path d="M20 88 C 6 62 4 28 20 2 C 36 28 34 62 20 88 Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 86 L20 10 M20 64 L9 50 M20 52 L31 40 M20 40 L11 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg class="feather feather-2" viewBox="0 0 40 90" aria-hidden="true"><path d="M20 88 C 6 62 4 28 20 2 C 36 28 34 62 20 88 Z" fill="currentColor" opacity=".16"/><path d="M20 88 C 6 62 4 28 20 2 C 36 28 34 62 20 88 Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 86 L20 10 M20 64 L9 50 M20 52 L31 40 M20 40 L11 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg class="feather feather-3" viewBox="0 0 40 90" aria-hidden="true"><path d="M20 88 C 6 62 4 28 20 2 C 36 28 34 62 20 88 Z" fill="currentColor" opacity=".16"/><path d="M20 88 C 6 62 4 28 20 2 C 36 28 34 62 20 88 Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 86 L20 10 M20 64 L9 50 M20 52 L31 40 M20 40 L11 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="section-head" data-reveal>
+            <p class="kicker"><span class="lang-en" lang="en">01 · About</span><span class="lang-zh" lang="zh-Hant">01 · 關於</span></p>
+            <h2 id="about-title">
+              <span class="lang-en" lang="en">A student who likes making everyday tools feel a little more <em>considered</em>.</span>
+              <span class="lang-zh" lang="zh-Hant">一個喜歡把日常工具做得更順手、更好看的<em>學生</em>。</span>
+            </h2>
+          </div>
+          <div class="about-prose" data-reveal>
+            <p>
+              <span class="lang-en" lang="en">Hi, I'm Mahiru — <strong>YesMyShiina</strong> on GitHub. I'm a student in Hong Kong who spends most evenings building things for the desktop: a pair of Rust video and music clients, small Go and Python utilities, and the occasional experiment in between.</span>
+              <span class="lang-zh" lang="zh-Hant">嗨，我是真晝（Mahiru），在 GitHub 上是 <strong>YesMyShiina</strong>。我住在香港，是個學生，多數晚上都在做桌面上的小東西：一對用 Rust 寫的影片與音樂客戶端、一些 Go 與 Python 的小工具，還有夾在兩者之間的實驗。</span>
+            </p>
+            <p>
+              <span class="lang-en" lang="en">I'm drawn to software that feels calm and deliberate — interfaces with a bit of warmth, behaviour that holds up at the edges, and the small details you only notice when they're missing. I'd rather ship something small and finished than something grand and half-done.</span>
+              <span class="lang-zh" lang="zh-Hant">我喜歡安靜、有分寸的軟體——帶點溫度的介面、在邊界情況下依然可靠的行為，還有那些只有在缺席時才會被注意到的小細節。比起宏大卻只做了一半的東西，我更想把小而完整的東西交到手裡。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="toolbox-head" data-reveal>
+          <h3 class="minor-title">
+            <span class="lang-en" lang="en">What I work with</span><span class="lang-zh" lang="zh-Hant">我常用的工具</span>
+          </h3>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <ul class="tool-grid">
+          <li class="tool-card" data-reveal style="--d:0ms">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+            <h4>Rust</h4>
+            <p><span class="lang-en" lang="en">Desktop apps with egui, embedded mpv playback, and the Windows glue in between.</span><span class="lang-zh" lang="zh-Hant">用 egui 寫桌面程式、內嵌 mpv 播放，還有夾在中間的 Windows 大小事。</span></p>
+          </li>
+          <li class="tool-card" data-reveal style="--d:60ms">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5-5 5M13 17h6"/></svg></span>
+            <h4>Go</h4>
+            <p><span class="lang-en" lang="en">Single-binary tools, direct Win32 calls and low-latency media pipelines.</span><span class="lang-zh" lang="zh-Hant">單一執行檔工具、直接呼叫 Win32 API 與低延遲媒體管線。</span></p>
+          </li>
+          <li class="tool-card" data-reveal style="--d:120ms">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c-2 0-2 1.5-2 3v2c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v2c0 1.5 0 3 2 3M16 4c2 0 2 1.5 2 3v2c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v2c0 1.5 0 3-2 3"/></svg></span>
+            <h4>Python</h4>
+            <p><span class="lang-en" lang="en">Automation, image-cleanup pipelines and quick prototypes.</span><span class="lang-zh" lang="zh-Hant">自動化、影像清理流程與快速原型。</span></p>
+          </li>
+          <li class="tool-card" data-reveal style="--d:0ms">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span>
+            <h4>TypeScript / JavaScript</h4>
+            <p><span class="lang-en" lang="en">Node tooling, small web experiments and browser themes.</span><span class="lang-zh" lang="zh-Hant">Node 工具、網頁小實驗與瀏覽器主題。</span></p>
+          </li>
+          <li class="tool-card" data-reveal style="--d:60ms">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg></span>
+            <h4>Windows desktop</h4>
+            <p><span class="lang-en" lang="en">Frameless windows, WebView2, installers and per-user packaging.</span><span class="lang-zh" lang="zh-Hant">無邊框視窗、WebView2、安裝程式與免管理員的包裝。</span></p>
+          </li>
+          <li class="tool-card" data-reveal style="--d:120ms">
+            <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.5-1.3-1.7-1.3-2.9 0-.8.7-1.3 1.6-1.3H16a5 5 0 0 0 5-5c0-4-4-7-9-7Z"/><circle cx="7.8" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="7.6" r=".9" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+            <h4>Design &amp; theming</h4>
+            <p><span class="lang-en" lang="en">Icons, palettes, skins — the look and feel of a thing.</span><span class="lang-zh" lang="zh-Hant">圖標、配色、面板——一件東西看起來、用起來的感覺。</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span class="lang-en" lang="en">02 · Selected work</span><span class="lang-zh" lang="zh-Hant">02 · 作品</span></p>
+          <h2 id="work-title">
+            <span class="lang-en" lang="en">Things I've built and <em>shipped</em>.</span>
+            <span class="lang-zh" lang="zh-Hant">我做過、也真正交到手裡的<em>東西</em>。</span>
+          </h2>
+          <p class="section-lead">
+            <span class="lang-en" lang="en">A couple of projects I'm happy to put my name on. The rest is on GitHub.</span>
+            <span class="lang-zh" lang="zh-Hant">幾個我願意掛上名字的專案，其他的都在 GitHub 上。</span>
+          </p>
+        </div>
+
+        <!-- Featured: Hesper -->
+        <article class="project-featured" data-reveal aria-labelledby="hesper-title">
+          <div class="hesper-visual" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar">
+                <span class="mock-dots"><i></i><i></i><i></i></span>
+                <span class="mock-tab is-active">Hesper Video</span>
+                <span class="mock-tab">Hesper Music</span>
+                <span class="mock-plus">+</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-app">
+                  <img src="assets/hesper-video.png" width="128" height="128" alt="">
+                  <span>hesper-video.exe</span>
+                </div>
+                <div class="mock-app">
+                  <img src="assets/hesper-music.png" width="128" height="128" alt="">
+                  <span>hesper-music.exe</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured-copy">
+            <p class="pill-row">
+              <span class="pill pill-wine"><span class="lang-en" lang="en">Featured</span><span class="lang-zh" lang="zh-Hant">精選</span></span>
+              <span class="pill">Rust · egui · mpv</span>
+              <span class="pill">v0.1.0</span>
+            </p>
+            <h3 class="project-title" id="hesper-title">Hesper <span class="title-dash">—</span> <em>Video &amp; Music</em></h3>
+            <p class="project-desc">
+              <span class="lang-en" lang="en">Two lightweight Windows desktop clients for browsing and playing video and music. Frameless windows, browser-style tabs, embedded mpv playback, mid-playback quality upgrades, background downloads, lyrics and one-click WebView2 sign-in — wrapped in a Material 3 dark theme with hand-drawn icons.</span>
+              <span class="lang-zh" lang="zh-Hant">一對輕量的 Windows 桌面客戶端，用來瀏覽與播放影片和音樂。無邊框視窗、像瀏覽器一樣的分頁、內嵌 mpv 播放、播放途中升級畫質、背景下載、歌詞，以及一鍵 WebView2 登入——包在 Material 3 深色主題和親手畫的圖標裡。</span>
+            </p>
+            <ul class="highlights">
+              <li><span class="lang-en" lang="en">One shared Rust core powers both apps</span><span class="lang-zh" lang="zh-Hant">兩個程式共用同一套 Rust 核心</span></li>
+              <li><span class="lang-en" lang="en">Streams resolve through yt-dlp; video plays inside the app via mpv</span><span class="lang-zh" lang="zh-Hant">以 yt-dlp 解析串流，影片透過 mpv 直接內嵌播放</span></li>
+              <li><span class="lang-en" lang="en">Per-user installer and a portable ZIP — no admin rights needed</span><span class="lang-zh" lang="zh-Hant">免管理員的單使用者安裝檔與便攜 ZIP</span></li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/YesMyShiina/hesper" target="_blank" rel="noopener">
+                <span class="lang-en" lang="en">View on GitHub</span><span class="lang-zh" lang="zh-Hant">在 GitHub 上看</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/YesMyShiina/hesper/releases/latest" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6"/></svg>
+                <span class="lang-en" lang="en">Download latest release</span><span class="lang-zh" lang="zh-Hant">下載最新版本</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="work-grid">
+          <!-- MirrPane -->
+          <article class="card project-card" data-reveal aria-labelledby="mirrpane-title">
+            <div class="project-card-top">
+              <img class="project-icon" src="assets/mirrpane.png" width="64" height="64" alt="MirrPane app icon">
+              <p class="pill-row">
+                <span class="pill">Go · FFmpeg</span>
+                <span class="pill">ADB / scrcpy</span>
+              </p>
+            </div>
+            <h3 class="project-title project-title-sm" id="mirrpane-title">MirrPane <span class="title-dash">—</span> <em>screen off, still in control</em></h3>
+            <p class="project-desc project-desc-sm">
+              <span class="lang-en" lang="en">MirrPane turns a Windows PC into a wireless AirPlay display for iPhone and iPad. I tinkered with its Android mirroring path and proposed a “screen-off control” mode: the phone panel goes dark while mirroring, mouse, touch and keyboard input keep working.</span>
+              <span class="lang-zh" lang="zh-Hant">MirrPane 把 Windows 電腦變成 iPhone 與 iPad 的無線 AirPlay 外接顯示器。我在它的 Android 鏡像路徑上做了點實驗，提出「熄屏操控」模式：手機面板關掉後仍持續鏡像，滑鼠、觸控與鍵盤輸入照常運作。</span>
+            </p>
+            <div class="project-actions">
+              <a class="link-arrow" href="https://github.com/Miku0139oao/MirrPane/pull/42" target="_blank" rel="noopener">
+                <span class="lang-en" lang="en">Read the proposal (PR #42)</span><span class="lang-zh" lang="zh-Hant">看看提案（PR #42）</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="link-arrow link-muted" href="https://github.com/Miku0139oao/MirrPane" target="_blank" rel="noopener">
+                <span class="lang-en" lang="en">Upstream project</span><span class="lang-zh" lang="zh-Hant">上游專案</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Elsewhere on GitHub -->
+          <aside class="card accent-card" data-reveal aria-labelledby="elsewhere-title">
+            <span class="accent-halo" aria-hidden="true"></span>
+            <p class="pill-row">
+              <span class="pill pill-on-accent"><span class="lang-en" lang="en">Elsewhere</span><span class="lang-zh" lang="zh-Hant">其他</span></span>
+            </p>
+            <h3 class="project-title project-title-sm" id="elsewhere-title">
+              <span class="lang-en" lang="en">More on <em>GitHub</em></span>
+              <span class="lang-zh" lang="zh-Hant">更多在 <em>GitHub</em></span>
+            </h3>
+            <p class="accent-text">
+              <span class="lang-en" lang="en">Forks, experiments and whatever I'm tinkering with next live on my GitHub profile. Come say hi — or leave a star if something made your desktop a little nicer.</span>
+              <span class="lang-zh" lang="zh-Hant">分支、實驗，還有我下一個在玩的東西，都在我的 GitHub 個人頁。來打個招呼吧——如果某個小工具讓你的桌面好用了一點，也歡迎留顆星。</span>
+            </p>
+            <a class="accent-link" href="https://github.com/YesMyShiina" target="_blank" rel="noopener">
+              <span>github.com/YesMyShiina</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOW ============ -->
+    <section class="section" id="now" aria-labelledby="now-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span class="lang-en" lang="en">03 · Now</span><span class="lang-zh" lang="zh-Hant">03 · 近況</span></p>
+          <h2 id="now-title">
+            <span class="lang-en" lang="en">What I'm up to <em>lately</em>.</span>
+            <span class="lang-zh" lang="zh-Hant">最近在忙<em>什麼</em>。</span>
+          </h2>
+          <p class="section-lead">
+            <span class="lang-en" lang="en">A small snapshot from December 2026.</span>
+            <span class="lang-zh" lang="zh-Hant">2026 年 12 月的小快照。</span>
+          </p>
+        </div>
+
+        <div class="now-grid">
+          <article class="card now-card" data-reveal style="--d:0ms">
+            <span class="now-num" aria-hidden="true">01</span>
+            <h3><span class="lang-en" lang="en">Polishing Hesper</span><span class="lang-zh" lang="zh-Hant">打磨 Hesper</span></h3>
+            <p><span class="lang-en" lang="en">Iterating on Hesper Video and Hesper Music after the first public release in December 2026 — fixing rough edges and adding the features I keep wishing for.</span><span class="lang-zh" lang="zh-Hant">首個公開版本在 2026 年 12 月推出，現在繼續修細節、把一直想要的功能補上。</span></p>
+          </article>
+          <article class="card now-card" data-reveal style="--d:80ms">
+            <span class="now-num" aria-hidden="true">02</span>
+            <h3><span class="lang-en" lang="en">Experimenting with MirrPane</span><span class="lang-zh" lang="zh-Hant">在 MirrPane 上做實驗</span></h3>
+            <p><span class="lang-en" lang="en">Exploring screen-off control for Android mirroring inside a Go + FFmpeg AirPlay receiver.</span><span class="lang-zh" lang="zh-Hant">在 Go + FFmpeg 的 AirPlay 接收器裡，研究 Android 鏡像的熄屏操控。</span></p>
+          </article>
+          <article class="card now-card" data-reveal style="--d:160ms">
+            <span class="now-num" aria-hidden="true">03</span>
+            <h3><span class="lang-en" lang="en">Theming all the things</span><span class="lang-zh" lang="zh-Hant">把身邊的東西都換成主題</span></h3>
+            <p><span class="lang-en" lang="en">Browsers, input methods, osu! skins, even my phone. Defaults are only a starting point.</span><span class="lang-zh" lang="zh-Hant">瀏覽器、輸入法、osu! 面板，甚至手機——預設值只是起點。</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BEYOND CODE ============ -->
+    <section class="section" id="beyond" aria-labelledby="beyond-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span class="lang-en" lang="en">04 · Beyond code</span><span class="lang-zh" lang="zh-Hant">04 · 程式以外</span></p>
+          <h2 id="beyond-title">
+            <span class="lang-en" lang="en">A few things that aren't in a <em>changelog</em>.</span>
+            <span class="lang-zh" lang="zh-Hant">一些不會寫在<em>更新日誌</em>裡的事。</span>
+          </h2>
+        </div>
+
+        <div class="beyond-grid">
+          <article class="card beyond-card" data-reveal style="--d:0ms">
+            <span class="beyond-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+            </span>
+            <h3><span class="lang-en" lang="en">Warm cream &amp; honey gold</span><span class="lang-zh" lang="zh-Hant">奶油白與蜜糖金</span></h3>
+            <p><span class="lang-en" lang="en">The palette on this page is borrowed from a theme I made for my browser — cream paper, honey gold, wine red, and a little cocoa. It felt right to let it spill over here.</span><span class="lang-zh" lang="zh-Hant">這個頁面的配色，來自我替瀏覽器做的主題——奶油紙色、蜜糖金、葡萄酒紅，還有一點深可可。讓它延伸到這裡，感覺剛剛好。</span></p>
+          </article>
+          <article class="card beyond-card" data-reveal style="--d:80ms">
+            <span class="beyond-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.5-1.3-1.7-1.3-2.9 0-.8.7-1.3 1.6-1.3H16a5 5 0 0 0 5-5c0-4-4-7-9-7Z"/><circle cx="7.8" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="7.6" r=".9" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3><span class="lang-en" lang="en">If it can be themed, I will</span><span class="lang-zh" lang="zh-Hant">能換主題的，我都會換</span></h3>
+            <p><span class="lang-en" lang="en">From browser chrome and input-method skins to osu! and even my phone. I like the things I use every day to feel like they belong together.</span><span class="lang-zh" lang="zh-Hant">從瀏覽器外框、輸入法皮膚、osu! 到手機主題，我喜歡讓每天用到的東西看起來是一套的。</span></p>
+          </article>
+          <article class="card beyond-card" data-reveal style="--d:160ms">
+            <span class="beyond-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.3A8.4 8.4 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="M17.5 4.2l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5Z" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3><span class="lang-en" lang="en">Anime, manga &amp; quiet nights</span><span class="lang-zh" lang="zh-Hant">動畫、漫畫與安靜的夜晚</span></h3>
+            <p><span class="lang-en" lang="en">My name and handle nod to Shiina Mahiru, the “angel next door”, and the cream-and-gold here follows suit. I also like anime, manga and late-night side quests into image tooling.</span><span class="lang-zh" lang="zh-Hant">我的名字與帳號向椎名真晝——「隔壁的天使」——致意，這裡的奶油白與金色也一樣。我也喜歡動畫、漫畫，還有深夜一頭栽進去的影像小工具。</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel" data-reveal>
+          <span class="contact-ring ring-a" aria-hidden="true"></span>
+          <span class="contact-ring ring-b" aria-hidden="true"></span>
+          <p class="kicker kicker-center"><span class="lang-en" lang="en">05 · Say hi</span><span class="lang-zh" lang="zh-Hant">05 · 打個招呼</span></p>
+          <h2 id="contact-title" class="contact-title">
+            <span class="lang-en" lang="en">Let's <em>talk</em>.</span>
+            <span class="lang-zh" lang="zh-Hant">來<em>聊聊</em>吧。</span>
+          </h2>
+          <p class="contact-text">
+            <span class="lang-en" lang="en">Want to talk about a project, swap notes on Windows desktop apps, or just say hi? GitHub is the best place to find me.</span>
+            <span class="lang-zh" lang="zh-Hant">想聊專案、交換 Windows 桌面開發的心得，或者只是打個招呼？來 GitHub 找我就對了。</span>
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://github.com/YesMyShiina" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.3-4.5-2.3-6.3-2.8M15 21v-3.4c0-1 .1-1.4-.5-2 2.6-.3 5.4-1.3 5.4-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C7.4 3.3 6.4 3.6 6.4 3.6a4.2 4.2 0 0 0-.1 3.1A4.5 4.5 0 0 0 5.1 9.8c0 4.5 2.8 5.5 5.4 5.8-.6.6-.6 1.1-.5 2V21"/></svg>
+              <span class="lang-en" lang="en">Follow on GitHub</span><span class="lang-zh" lang="zh-Hant">在 GitHub 追蹤我</span>
+            </a>
+            <button class="btn btn-ghost" id="copy-handle" type="button" data-copied="false">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H16"/></svg>
+              <span class="copy-label"><span class="lang-en" lang="en">Copy @YesMyShiina</span><span class="lang-zh" lang="zh-Hant">複製 @YesMyShiina</span></span>
+              <span class="copy-done"><span class="lang-en" lang="en">Copied!</span><span class="lang-zh" lang="zh-Hant">已複製！</span></span>
+            </button>
+            <a class="btn btn-ghost" href="https://github.com/YesMyShiina/YesMyShiina.github.io/issues/new" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span class="lang-en" lang="en">Open an issue</span><span class="lang-zh" lang="zh-Hant">開一個 issue</span>
+            </a>
+          </div>
+          <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Mahiru · YesMyShiina</p>
+      <p class="footer-motto" lang="zh-Hant">真晝 · 天使的窗邊</p>
+      <p class="footer-links">
+        <a href="https://github.com/YesMyShiina/YesMyShiina.github.io" target="_blank" rel="noopener">
+          <span class="lang-en" lang="en">Source</span><span class="lang-zh" lang="zh-Hant">原始碼</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a href="#top">
+          <span class="lang-en" lang="en">Back to top</span><span class="lang-zh" lang="zh-Hant">回到頂端</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
